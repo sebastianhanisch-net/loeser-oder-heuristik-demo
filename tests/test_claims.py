@@ -289,10 +289,10 @@ def test_beweis_zahlen(d):
 
 
 def test_beweis_dieselbe_zahl_je_nach_streuung_anders_gelesen():
-    kind1, _ = EV.verdict_find_prove(1.0, 10.0, 12.5, 25.0, 1.12)
-    kind2, _ = EV.verdict_find_prove(1.0, 10.0, 12.5, 25.0, 1.56)
+    kind1, _ = EV.verdict_find_prove(1.0, 10.0, 12.5, 25.0, 1.10)
+    kind2, _ = EV.verdict_find_prove(1.0, 10.0, 12.5, 25.0, 1.47)
     assert (kind1, kind2) == ("warning", "info")
-    in_readme("w = 1,25 ist bei der Streuung 1,12 „länger“ und bei 1,56 „im Rahmen“")
+    in_readme("w = 1,25 wäre bei der Streuung 1,10 „länger“ und bei 1,47 „im Rahmen“")
 
 
 # ---------------------------------------------------------------- Abstimmung
@@ -342,7 +342,7 @@ def test_zahlen_der_app_texte_stimmen_mit_den_konstanten():
 def test_readme_hat_die_pflichtabschnitte_und_die_adresse():
     for abschnitt in ("## Befunde (gemessen, keine Behauptungen)", "## Befunde und Korrekturen", "## Ehrliche Grenzen", "## Verifikation", "## Bewusst nicht umgesetzt"):
         assert abschnitt in README
-    in_readme("github.com/sebastianhanisch-net/loeser-oder-heuristik-demo", "sebastianhanisch-loeser-oder-heuristik-demo", "nicht deployt")
+    in_readme("github.com/sebastianhanisch-net/loeser-oder-heuristik-demo", "sebastianhanisch-loeser-oder-heuristik-demo.streamlit.app")
     assert "sebastian-hanisch/loeser-oder-heuristik-demo" not in README
     assert not re.search(r"\bträgt\b|\btragen\b|Schwanz|Saatwert", README)
 
@@ -437,7 +437,8 @@ def test_heuristik_schalter_zahlen_der_einschraenkung(d):
     assert (round(g["ohne RINS und RENS"]["luecke_max"], 2), round(g["Standard"]["luecke_max"], 2)) == (0.69, 0.28)
     in_readme("das 1,5-Fache des Standards", "bei 0,10 gegen 0,05 %", "bei 0,69 gegen 0,28 %")
     assert EV.FAKTOR_RAUSCHEN == 1.5 and EV.LUECKE_RAUSCHEN == 0.5
-    in_readme("Zeitfaktor höchstens 1,5")
+    faktoren = [h[k]["median"] / h["Standard"]["median"] for h in (s, g) for k in ("ohne RINS und RENS", "ohne Root-Reduced-Cost")]
+    in_readme(f"Median der Zeit bis 5 % das {z(min(faktoren))}- bis {z(max(faktoren))}-Fache des Standards")
 
 
 def test_readme_nennt_die_drei_anderen_demos_ohne_link_und_ohne_ankuendigung():

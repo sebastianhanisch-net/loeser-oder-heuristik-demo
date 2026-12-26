@@ -205,7 +205,7 @@ def lp_relaxation(A: np.ndarray, c: np.ndarray) -> tuple[np.ndarray, float, int]
 # ---------------------------------------------------------------- Matheuristik E2 (RINS-artig)
 
 def rins_fixierung(sel: np.ndarray, x_lp: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Fixiere auf 1, wo Inkumbent und LP-Lösung beide 1 haben, und auf 0, wo beide 0 haben (die Regel von RINS, Danna, Rothberg, Le Pape 2005)."""
+    """Fixiere auf 1, wo Inkumbent und LP-Lösung beide 1 haben, und auf 0, wo beide 0 haben (die Fixierregel von RINS, Danna u. a., zitiert nach Berthold 2014; E2 wendet sie außerhalb des Suchbaums auf eine einzige LP-Lösung an)."""
     return sel & (x_lp > 1 - TOL), (~sel) & (x_lp < TOL)
 
 

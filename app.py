@@ -399,7 +399,7 @@ st.markdown(
 |---|---|---|
 | **Eine Problemklasse** (Überdeckung, erfundene Daten) | Für andere Aufgaben (Zuordnung, Standortplanung, Routen) sagt die Messung nichts. | nur Überdeckung |
 | **3 Instanzen je Klasse, 9 Läufe** | Die 3 Wiederholungen einer Instanz sind Umordnungen, keine neuen Stichprobenpunkte; wenige Instanzen rechtfertigen keine allgemeine Schlagzeile. | 12 Instanzen insgesamt |
-| **Eine einfache Metaheuristik** (Iterated Greedy) | Eine starke Metaheuristik (Rangkern, Lagrange-Heuristik nach Beasley) wurde nicht gegengemessen; „Heuristik schlägt Löser“ gilt nur für diese IG. | nein |
+| **Eine einfache Metaheuristik** (Iterated Greedy) | Eine starke Metaheuristik (etwa eine Lagrange-Heuristik oder ein Rangkern-Verfahren) wurde nicht gegengemessen; „Heuristik schlägt Löser“ gilt nur für diese IG. | nein |
 | **Ein auf zwei Instanzen je Klasse abgestimmter Matheuristik-Arm** | Parameter an 8 Abstimm-Instanzen gewählt (getrennte Zufalls-Seeds); andere Einstellungen oder ein anderer Arm können anders abschneiden. | Abstimmung in der README |
 | **HiGHS 1.16.1, ein Faden, 10 s** | Der Löser wird laufend erweitert (neue Primalheuristiken); andere Fassungen, andere Löser, mehrere Fäden oder längere Budgets wurden nicht gemessen. | nein |
 | **Wanduhr auf einem belasteten Rechner** | Zeiten hängen möglicherweise an Last und Rechner, die Ursache wurde nicht gemessen (Beweiszeit derselben Instanz bis zum {EV.zahl(streu_max)}-Fachen; die Zeit bis 5 % des Lösers auf G zwischen zwei Messungen bis zum {EV.zahl(g2 / g1, 1)}-Fachen; auf M liegen die Beweise des Lösers am Rand von 10 s, die Wiederholmessung beweist {EV.bewiesen_zahl(d, 'M', 'A', 'a_wdh')} statt {EV.bewiesen_zahl(d, 'M')} von 9 Läufen); Zählungen in Knoten und Iterationen sind stabiler als Sekunden. | Streuung und Wiederholmessung in der README |
@@ -456,8 +456,9 @@ Hier ist $P(T)$ schon durch $T$ geteilt (Mittel von $\gamma$, nicht das Integral
 **RINS-artige Nachbarschaft (E2).** Sei $\hat{x}$ der Inkumbent und $x^{LP}$ die LP-Lösung. Fixiere $x_j = 1$, wenn $\hat{x}_j = 1$ und $x^{LP}_j = 1$, und $x_j = 0$, wenn $\hat{x}_j = 0$ und $x^{LP}_j = 0$; alle übrigen Spalten sind frei,
 dazu wird ein zufälliger Anteil $r$ der fixierten Spalten wieder freigegeben ($r = 0$ am Anfang und nach jedem Erfolg, nach einem Misserfolg wächst $r$ um einen Schritt, gewählt 0,05, höchstens 1). Das Teil-MIP ist die Aufgabe oben mit diesen Fixierungen. Der Inkumbent ist zulässig für das Teil-MIP und wird ihm als Startlösung mitgegeben; angenommen wird nur ein besserer Wert, der Inkumbent wird also nie schlechter.
 
-**Literatur** (RINS und Beasley: Zusammenfassung gelesen; Berthold: nur über Folien und Zitate erfasst; nichts im Volltext): RINS: Danna, Rothberg, Le Pape, *Exploring relaxation induced neighborhoods to improve MIP solutions*, Mathematical Programming 102 (2005), 71–90.
-Primalintegral: Berthold, Dissertation (2013/2014), über Folien und Zitate erfasst, Wortlaut nicht geprüft. Set Covering mit Lagrange-Heuristik (nicht gegengemessen): Beasley, Naval Research Logistics 37 (1990), 151–164.
+**Literatur.** T. Berthold, *Measuring the impact of primal heuristics*, ZIB-Report 13-17, 2013: Primal Gap und Primalintegral (die Demo teilt das Integral durch $T$). E2 ist vereinfacht an RINS angelehnt
+(E. Danna, E. Rothberg, C. Le Pape, *Exploring relaxation induced neighborhoods to improve MIP solutions*, Mathematical Programming 102 (2005), 71–90; zitiert nach T. Berthold, Dissertation, TU Berlin, 2014, Kapitel 6):
+RINS läuft im Suchbaum des Lösers mit der LP-Lösung des Knotens, E2 außerhalb, mit einer einzigen LP-Lösung und nach Misserfolgen zusätzlich zufällig freigegebenen Spalten.
 Keine Zahl aus der Literatur steht in dieser Demo, und sie erhebt keinen Anspruch auf Neuheit.
         """
     )
